@@ -1,11 +1,28 @@
-// Cloudflare Workers（静的サイト）の設定。ビルドした dist/ をそのまま公開する
-// サーバー側の処理はない（計算・印刷はすべてブラウザの中で行う）
+// Cloudflare Workers の設定。ビルドした dist/ を公開する
+// 計算・印刷・PDFはすべてブラウザの中で行う（入力内容はサーバーに送らない）
+// worker/index.ts はログインの入口。LOGIN_REQUIRED が "true" のときだけ、ログインしていない人にツール本体を渡さない
+// Firebase の接続設定・共通APIの住所・Cookie の署名用の文字列は Cloudflare の秘密（secret）に置く（Git に入れない）
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "corporate-cash-simulator",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // ファイルを配る前に必ず Worker を通す（ログインの確認のため）
+    "run_worker_first": true
+  },
+  "vars": {
+    // 本番：切り替え日までは false（今まで通り誰でも使える）
+    "LOGIN_REQUIRED": "false"
+  },
+  "env": {
+    // 試験用（wrangler deploy --env staging）。名前が違う別の Worker として公開される
+    "staging": {
+      "name": "corporate-cash-simulator-staging",
+      "vars": { "LOGIN_REQUIRED": "true" }
+    }
   }
 }

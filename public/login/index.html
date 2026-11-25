@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/login/login.css" />
+    <title>ログイン｜キャッシュ増加シミュレーター</title>
+  </head>
+  <body>
+    <header class="bar">
+      <img src="/images/fantree-marketing-logo-white.png" alt="Fantree・Marketing" />
+      <p>キャッシュ増加シミュレーター</p>
+    </header>
+    <main>
+      <section class="card">
+        <p id="message" class="message" role="status" hidden></p>
+
+        <div id="view-loading"><p class="muted">読み込んでいます…</p></div>
+
+        <div id="view-login" hidden>
+          <h1>ログイン</h1>
+          <p class="muted">営業ツールポータルと同じメールアドレス・パスワードでログインしてください。</p>
+          <form id="form-login">
+            <label>メールアドレス<input id="login-email" type="email" autocomplete="username" required /></label>
+            <label>パスワード<input id="login-password" type="password" autocomplete="current-password" required /></label>
+            <button class="btn primary" type="submit">ログイン</button>
+          </form>
+          <p class="links"><a href="#" data-go="view-reset">パスワードを忘れた方</a><a href="#" data-go="view-signup">はじめての方（新規登録）</a></p>
+        </div>
+
+        <div id="view-signup" hidden>
+          <h1>新規登録</h1>
+          <form id="form-signup">
+            <label>メールアドレス<input id="signup-email" type="email" autocomplete="email" required /></label>
+            <label>パスワード（8文字以上・英字と数字）<input id="signup-password" type="password" autocomplete="new-password" minlength="8" required /></label>
+            <label>パスワード（確認）<input id="signup-password2" type="password" autocomplete="new-password" minlength="8" required /></label>
+            <button class="btn primary" type="submit">登録する</button>
+          </form>
+          <p class="links"><a href="#" data-go="view-login">ログインに戻る</a></p>
+        </div>
+
+        <div id="view-reset" hidden>
+          <h1>パスワードの再設定</h1>
+          <form id="form-reset">
+            <label>メールアドレス<input id="reset-email" type="email" autocomplete="email" required /></label>
+            <button class="btn primary" type="submit">再設定のメールを送る</button>
+          </form>
+          <p class="links"><a href="#" data-go="view-login">ログインに戻る</a></p>
+        </div>
+
+        <div id="view-blocked" hidden>
+          <h1>ご利用の状態</h1>
+          <p class="muted" id="blocked-email"></p>
+          <div class="actions">
+            <button id="recheck" class="btn primary" type="button">もう一度確認する</button>
+            <button id="resend" class="btn" type="button" hidden>確認メールを再送する</button>
+            <button id="logout" class="btn ghost" type="button">ログアウト</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/login/login.js"></script>
+  </body>
+</html>

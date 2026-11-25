@@ -73,6 +73,20 @@ a { color: inherit; }
   font-weight: 700;
   letter-spacing: 0.04em;
 }
+/* ログインが必要なときだけ出るログアウトのボタン */
+.app-logout {
+  margin-left: auto;
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.app-logout:hover { background: rgba(255, 255, 255, 0.12); }
+@media print { .app-logout { display: none; } }
 
 .app-footer {
   background: var(--brand-navy);

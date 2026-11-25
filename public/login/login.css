@@ -1,0 +1,63 @@
+/* ログイン画面（ツール本体と同じネイビーの帯） */
+:root {
+  --brand-navy: #152964;
+  --navy: #1e4f9c;
+  --line: #d5dbe5;
+  --text: #1f2937;
+  --muted: #5b6472;
+  --red: #b83228;
+  --red-tint: #fbeceb;
+  --blue-tint: #edf3fc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  color: var(--text);
+  background: #f4f6fa;
+  line-height: 1.6;
+}
+.bar {
+  background: var(--brand-navy);
+  color: #fff;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+}
+.bar img { height: 40px; width: auto; display: block; }
+.bar p { margin: 0; font-weight: bold; }
+main { max-width: 440px; margin: 32px auto; padding: 0 16px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 24px 20px; }
+h1 { font-size: 20px; margin: 0 0 8px; }
+.muted { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+form { display: grid; gap: 14px; }
+label { display: grid; gap: 4px; font-size: 14px; font-weight: bold; }
+input {
+  font: inherit;
+  font-weight: normal;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+input:focus { outline: 2px solid var(--navy); outline-offset: 1px; }
+.btn {
+  font: inherit;
+  font-weight: bold;
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--navy);
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+}
+.btn.primary { background: var(--navy); color: #fff; }
+.btn.ghost { border-color: var(--line); color: var(--muted); }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+.links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 14px; margin: 16px 0 0; }
+.links a { color: var(--navy); }
+.actions { display: grid; gap: 10px; }
+.message { padding: 10px 12px; border-radius: 6px; font-size: 14px; margin: 0 0 16px; }
+.message.error { background: var(--red-tint); color: var(--red); }
+.message.info { background: var(--blue-tint); color: var(--navy); }
