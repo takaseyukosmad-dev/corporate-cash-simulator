@@ -16,13 +16,16 @@
   },
   "vars": {
     // 本番：切り替え日までは false（今まで通り誰でも使える）
-    "LOGIN_REQUIRED": "false"
+    "LOGIN_REQUIRED": "false",
+    // 利用規約・プライバシーポリシーのURL（文面ができたら https のURLを入れる。空ならログイン画面に出さない）
+    "TERMS_URL": "",
+    "PRIVACY_URL": ""
   },
   "env": {
     // 試験用（wrangler deploy --env staging）。名前が違う別の Worker として公開される
     "staging": {
       "name": "corporate-cash-simulator-staging",
-      "vars": { "LOGIN_REQUIRED": "true" }
+      "vars": { "LOGIN_REQUIRED": "true", "TERMS_URL": "", "PRIVACY_URL": "" }
     }
   }
 }

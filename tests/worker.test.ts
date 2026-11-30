@@ -70,10 +70,15 @@ describe('ログインが必要なとき', () => {
     const data = await res.json()
     expect(data).toEqual({
       loginRequired: true,
+      legal: { termsUrl: '', privacyUrl: '' },
       firebase: { apiKey: 'test-api-key', authDomain: 'test-project.firebaseapp.com', projectId: 'test-project', tenantId: 'test-tenant' },
     })
     expect(JSON.stringify(data)).not.toContain(SECRET)
     expect(JSON.stringify(data)).not.toContain('member.test')
+  })
+  it('規約のURLは https だけ画面に渡す（それ以外・空は渡さない）', async () => {
+    const res = await handle(page('/api/config'), env({ TERMS_URL: 'https://example.test/terms', PRIVACY_URL: 'javascript:alert(1)' }))
+    expect((await res.json()).legal).toEqual({ termsUrl: 'https://example.test/terms', privacyUrl: '' })
   })
   it('設定が足りないときは、ツール本体を出さずに止める', async () => {
     for (const over of [{ SESSION_SECRET: undefined }, { SESSION_SECRET: 'short' }, { MEMBER_CHECK_URL: 'http://member.test/check' }, { FIREBASE_API_KEY: '' }]) {

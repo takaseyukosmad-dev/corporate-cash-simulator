@@ -10,6 +10,9 @@
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> }
   LOGIN_REQUIRED?: string
+  // 利用規約・プライバシーポリシーのURL（公開してよい値なので wrangler.jsonc の vars に書く。https のみ使う）
+  TERMS_URL?: string
+  PRIVACY_URL?: string
   // 以下は Cloudflare の秘密（secret）に置く。Git には入れない
   SESSION_SECRET?: string
   FIREBASE_API_KEY?: string
@@ -41,6 +44,12 @@ const json = (data: unknown, status = 200, headers: Record<string, string> = {})
     status,
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers },
   })
+
+/** https のURLだけを返す（それ以外・空は ''） */
+export function httpsOnly(v?: string): string {
+  try { const u = new URL(String(v || '')); return u.protocol === 'https:' ? u.href : '' } catch { return '' }
+}
+const legalOf = (env: Env) => ({ termsUrl: httpsOnly(env.TERMS_URL), privacyUrl: httpsOnly(env.PRIVACY_URL) })
 
 function configReady(env: Env): boolean {
   return Boolean(
@@ -172,6 +181,7 @@ export async function handle(request: Request, env: Env, fetchImpl: FetchLike = 
     if (!configReady(env)) return json({ loginRequired: true, error: 'not_configured' }, 503)
     return json({
       loginRequired: true,
+      legal: legalOf(env),
       firebase: {
         apiKey: env.FIREBASE_API_KEY,
         authDomain: env.FIREBASE_AUTH_DOMAIN || `${env.FIREBASE_PROJECT_ID}.firebaseapp.com`,

@@ -61,3 +61,5 @@ input:focus { outline: 2px solid var(--navy); outline-offset: 1px; }
 .message { padding: 10px 12px; border-radius: 6px; font-size: 14px; margin: 0 0 16px; }
 .message.error { background: var(--red-tint); color: var(--red); }
 .message.info { background: var(--blue-tint); color: var(--navy); }
+.legal { font-size: 12px; color: var(--muted); text-align: center; margin: 12px 0 0; }
+.legal a { color: var(--navy); }

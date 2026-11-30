@@ -86,6 +86,26 @@ async function enter() {
   show('view-blocked', REASONS[r.reason] || REASONS.unknown)
 }
 
+/** 利用規約・プライバシーポリシーへのリンク（設定にURLがあるときだけ。新規登録では同意の一文） */
+function renderLegal(legal) {
+  const items = [['termsUrl', '利用規約'], ['privacyUrl', 'プライバシーポリシー']]
+    .filter(([k]) => typeof legal?.[k] === 'string' && legal[k].startsWith('https://'))
+  if (!items.length) return
+  for (const el of document.querySelectorAll('[data-legal]')) {
+    el.replaceChildren()
+    const signup = el.dataset.legal === 'signup'
+    if (signup) el.append('登録すると、')
+    items.forEach(([k, label], i) => {
+      if (i) el.append('・')
+      const a = document.createElement('a')
+      a.href = legal[k]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label
+      el.append(a)
+    })
+    if (signup) el.append('に同意したものとします。')
+    el.hidden = false
+  }
+}
+
 async function main() {
   let cfg
   try {
@@ -96,6 +116,7 @@ async function main() {
   }
   if (!cfg.loginRequired) { location.replace(nextPath()); return }
   if (!cfg.firebase) { show('view-loading', 'ただいま準備中です。しばらくしてからお試しください。'); return }
+  renderLegal(cfg.legal)
 
   const base = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}`
   const { initializeApp } = await import(`${base}/firebase-app.js`)

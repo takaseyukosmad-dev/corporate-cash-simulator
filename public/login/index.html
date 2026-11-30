@@ -28,10 +28,12 @@
             <button class="btn primary" type="submit">ログイン</button>
           </form>
           <p class="links"><a href="#" data-go="view-reset">パスワードを忘れた方</a><a href="#" data-go="view-signup">はじめての方（新規登録）</a></p>
+          <p class="legal" data-legal="login" hidden></p>
         </div>
 
         <div id="view-signup" hidden>
           <h1>新規登録</h1>
+          <p class="legal" data-legal="signup" hidden></p>
           <form id="form-signup">
             <label>メールアドレス<input id="signup-email" type="email" autocomplete="email" required /></label>
             <label>パスワード（8文字以上・英字と数字）<input id="signup-password" type="password" autocomplete="new-password" minlength="8" required /></label>
