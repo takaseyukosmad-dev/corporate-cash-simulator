@@ -21,6 +21,11 @@
     "TERMS_URL": "",
     "PRIVACY_URL": ""
   },
+  // プレビュー（main 以外のブランチを Cloudflare が自動でビルドしたもの。wrangler preview）
+  // 安全側：ログイン必須にする（ログインの設定が無ければツール本体を出さず「準備中」になる）
+  "previews": {
+    "vars": { "LOGIN_REQUIRED": "true", "TERMS_URL": "", "PRIVACY_URL": "" }
+  },
   "env": {
     // 試験用（wrangler deploy --env staging）。名前が違う別の Worker として公開される
     "staging": {
